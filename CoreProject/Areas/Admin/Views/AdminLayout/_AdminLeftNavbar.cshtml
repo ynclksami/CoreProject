@@ -1,0 +1,67 @@
+﻿<nav class="navbar-default navbar-static-side" role="navigation">
+    <div class="sidebar-collapse">
+        <ul class="nav metismenu" id="side-menu">
+            @await Component.InvokeAsync("AdminInfo")
+            <li>
+                <a href="/Admin/Dashboard/Index"><i class="fa fa-home fa-lg"></i> <span class="nav-label">Dashboard</span>  </a>
+            </li>
+            <li>
+                <a href="#"><i class="fa fa-bar-chart-o"></i> <span class="nav-label">Graphics</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse">
+                    <li><a href="/Admin/Chart/IndexStatic">Category-Chart Static</a></li>
+                    <li><a href="/Admin/Chart/Index">Category-Blog Chart</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#"><i class="fa fa-envelope"></i> <span class="nav-label">Messages</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse">
+                    <li><a href="/Admin/Message/Inbox">Inbox</a></li>
+                    <li><a href="/Admin/Message/Sendbox">Sendbox</a></li>
+                    <li><a href="/Admin/Message/SendMessage">Send Message</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="/Admin/Category/Index"><i class="fa fa-list"></i> <span class="nav-label">Categories</span>  </a>
+            </li>
+            <li>
+                <a href="#"><i class="fa fa-database"></i> <span class="nav-label">Blogs</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse">
+                    <li><a href="/Admin/Blog/Index">Blogs</a></li>
+                    <li><a href="/Admin/Blog/BlogListExcel">Static Excel</a></li>
+                    <li><a href="/Admin/Blog/BlogTitleListExcel">Dinamic Excel</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="/Admin/Comment/Index"><i class="fa fa-comment"></i> <span class="nav-label">Comments</span>  </a>
+            </li>
+            <li>
+                <a href="/Admin/Role/Index"><i class="fa fa-user-secret"></i> <span class="nav-label">Roles</span>  </a>
+            </li>
+            <li>
+                <a href="#"><i class="fa fa-users"></i> <span class="nav-label">Authors</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse">
+                    <li><a href="/Admin/Author/Index">Authors Ajax</a></li>
+                    <li><a href="/Admin/AuthorAjax/Index">Authors Ajax Static</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="/Member/Author/Index"><i class="fa fa-wrench"></i> <span class="nav-label">Settings</span>  </a>
+            </li>
+            <li>
+                <a href="/Admin/Notification/NotificationList"><i class="fa fa-bell"></i> <span class="nav-label">Notifications</span>  </a>
+            </li>
+            <li>
+                <a href="/Admin/Contact/Index"><i class="fa fa-address-card"></i> <span class="nav-label">Contacts</span>  </a>
+            </li>
+            <li>
+                <a href="/Admin/About/Index"><i class="fa fa-birthday-cake"></i> <span class="nav-label">About Us</span>  </a>
+            </li>
+            <li>
+                <a href="/Admin/EmployeeTest/Index"><i class="fa fa-wordpress"></i><span class="nav-label">Employee</span>  </a>
+            </li>
+            <li>
+                <a href="/Member/Blog/BlogListByAuthor/"><i class="fa fa-power-off"></i> <span class="nav-label">Author Dashboard</span>  </a>
+            </li>
+        </ul>
+    </div>
+</nav>

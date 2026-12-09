@@ -1,0 +1,19 @@
+﻿<div class="col-md-4 top-forms text-center mt-lg-3 mt-md-1 mt-0">
+    @if (User.Identity.IsAuthenticated)
+    {
+        <span>Welcome <b>@User.Identity.Name</b></span>
+    }
+    else
+    {
+        <span class="mx-lg-4 mx-md-2  mx-1">
+            <a href="/Member/Login/SignIn">
+                <i class="fas fa-lock"></i> Sign In
+            </a>
+        </span>
+        <span>
+            <a href="/Member/Login/SignUp">
+                <i class="far fa-user"></i> Register
+            </a>
+        </span>
+    }
+</div>

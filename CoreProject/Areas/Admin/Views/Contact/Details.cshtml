@@ -1,0 +1,31 @@
+﻿@model Contact
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h3>
+                        <i class="fa fa-plus"></i> Details Contact
+                        <a href="/Admin/Contact/Index" style="position:absolute;right:40px"><i class="fa fa-arrow-left"></i></a>
+                    </h3>
+                </div>
+                <div class="ibox-content">
+                        <label><b>User Name</b><b style="color:red">*</b></label>
+                        @Html.TextBoxFor(x => x.UserName, new { @class = "form-control" })
+                        <br />
+                        <label><b>Subject</b></label>
+                        @Html.TextBoxFor(x => x.Subject, new { @class = "form-control" })
+                        <br />
+                        <label><b>Description</b></label>
+                        @Html.TextAreaFor(x => x.Message, 15, 3, new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

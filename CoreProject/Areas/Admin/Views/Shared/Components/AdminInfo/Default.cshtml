@@ -1,0 +1,15 @@
+﻿@model AppUser
+<li class="nav-header">
+    <div class="dropdown profile-element">
+        <img alt="image" class="rounded-circle" src="@Model.Image" />
+        <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+            <span class="block m-t-xs font-bold">@Model.Name @Model.Surname</span>
+            <span class="text-muted text-xs block">Software Developer<b class="caret"></b></span>
+        </a>
+        <ul class="dropdown-menu animated fadeInRight m-t-xs">
+            <li><a class="dropdown-item" href="/Member/Author/Index/">Profile</a></li>
+            <li><a class="dropdown-item" href="/Admin/Contact/Index">Contacts</a></li>
+            <li><a class="dropdown-item" href="/Admin/About/Index">About Us</a></li>
+        </ul>
+    </div>
+</li>

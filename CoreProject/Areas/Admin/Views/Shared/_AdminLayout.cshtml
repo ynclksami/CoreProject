@@ -1,0 +1,45 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+@await Html.PartialAsync("/Areas/Admin/Views/AdminLayout/_AdminHead.cshtml")
+<body>
+    <div id="wrapper">
+        @await Html.PartialAsync("/Areas/Admin/Views/AdminLayout/_AdminLeftNavbar.cshtml")
+        <div id="page-wrapper" class="gray-bg">
+            <div class="row border-bottom">
+                <nav class="navbar navbar-static-top" role="navigation" style="margin-bottom: 0">
+                    @await Html.PartialAsync("/Areas/Admin/Views/AdminLayout/_AdminSearch.cshtml")
+                    <ul class="nav navbar-top-links navbar-right">
+                        @await Component.InvokeAsync("AdminMessageNotification")
+                        @await Component.InvokeAsync("AdminNotification")
+                        <li>
+                            <a href="/Member/Login/LogOut/">
+                                <i class="fa fa-sign-out"></i> Log out
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="wrapper wrapper-content animated fadeInRight">
+                @RenderBody()
+            </div>
+            <div class="footer">
+                <div class="float-right">
+                    Developed by <a target="_blank" href="#">Sami YENCİLEK</a>
+                </div>
+                <div>
+                    2024 BBlog. All Rights Reserved
+                </div>
+            </div>
+        </div>
+    </div>
+  
+    @await Html.PartialAsync("/Areas/Admin/Views/AdminLayout/_AdminScript.cshtml")
+
+    @await RenderSectionAsync("scripts",false)
+</body>
+</html>

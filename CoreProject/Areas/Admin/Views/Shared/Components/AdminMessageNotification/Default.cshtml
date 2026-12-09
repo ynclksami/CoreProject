@@ -1,0 +1,50 @@
+﻿@model List<Message2>
+
+<li class="dropdown">
+    <a class="dropdown-toggle count-info" data-toggle="dropdown" href="#">
+        <i class="fa fa-envelope"></i>  <span class="label label-warning">@ViewBag.MessageCount</span>
+        @if (Model.Count > 0)
+        {
+            <span class="count-symbol bg-warning"></span>
+        }
+    </a>
+    <ul class="dropdown-menu dropdown-messages">
+         @foreach (var item in Model)
+        {
+            <li>
+                <div class="dropdown-messages-box">
+                    <a class="dropdown-item float-left" href="/Admin/Message/Inbox">
+                        <img alt="image" class="rounded-circle" src="@item.SenderUser.Image">
+                    </a>
+                    <div class="media-body">
+                        <small class="float-right">
+                            @if (DateTime.Now.Subtract(item.Date).Days > 0)
+                            {
+                                @DateTime.Now.Subtract(item.Date).Days <span>  days and </span> @DateTime.Now.Subtract(item.Date).Hours <span> hours ago</span>
+                            }
+                            else if (DateTime.Now.Subtract(item.Date).Hours > 0)
+                            {
+                                @DateTime.Now.Subtract(item.Date).Hours <span> hours and </span> @DateTime.Now.Subtract(item.Date).Minutes <span> minutes ago</span>
+                            }
+                            else if (DateTime.Now.Subtract(item.Date).Minutes > 0)
+                            {
+                                @DateTime.Now.Subtract(item.Date).Minutes <span> minutes ago</span>
+                            }
+                        </small>
+                        <strong>@item.SenderUser.Name</strong> <br />
+                        <small class="text-muted">Name send you a message.</small> <br>
+                        <small class="text-muted">@item.Date.ToString("dd/MMM/yyyy hh:mm")</small>
+                    </div>
+                </div>
+            </li>
+            <li class="dropdown-divider"></li>
+        }
+        <li>
+            <div class="text-center link-block">
+                <a href="/Admin/Message/Inbox" class="dropdown-item">
+                    <i class="fa fa-envelope"></i> <strong>@ViewBag.MessageCount New Messages</strong>
+                </a>
+            </div>
+        </li>
+    </ul>
+</li>

@@ -1,0 +1,35 @@
+﻿@model Comment
+@{
+    ViewData["Title"] = "UpdateComment";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h3>
+                        <i class="fa fa-plus"></i> Add Category
+                        <a href="/Admin/Comment/Index" style="position:absolute;right:40px"><i class="fa fa-arrow-left"></i></a>
+                    </h3>
+                </div>
+                <div class="ibox-content">
+                    @using (Html.BeginForm("UpdateComment", "Comment", FormMethod.Post))
+                    {
+                        @Html.HiddenFor(x => x.CommentId)
+                        <label><b>Name</b><b style="color:red">*</b></label>
+                        @Html.TextBoxFor(x => x.UserName, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(x => x.UserName, "", new { @class = "text-danger" })
+                        <br />
+                        <label><b>Image</b></label>
+                        @Html.TextBoxFor(x => x.Image, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(x => x.Image, "", new { @class = "text-danger" })
+                        <br />
+                        <button type="submit" class="btn btn-success">Update</button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

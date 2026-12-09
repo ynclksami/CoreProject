@@ -1,0 +1,39 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+@await Html.PartialAsync("/Views/MainLayout/_HeadPartial.cshtml")
+<body>
+    <header>
+        <div class="top-bar_sub_w3layouts container-fluid">
+            <div class="row">
+                @await Html.PartialAsync("/Views/MainLayout/_HeaderTitlePartial.cshtml")
+                @await Html.PartialAsync("/Views/MainLayout/_HeaderLoginPartial.cshtml")
+                @await Html.PartialAsync("/Views/MainLayout/_HeaderSocialIconsPartial.cshtml")
+            </div>
+        </div>
+        <div class="header_top" id="home">
+            @await Html.PartialAsync("/Views/MainLayout/_HeaderNavbarPartial.cshtml")
+        </div>
+    </header>
+    @RenderBody()
+    <footer>
+        <div class="container">
+            <div class="row">
+                @await Html.PartialAsync("/Views/MainLayout/_FooterLeftPartial.cshtml")
+                @await Component.InvokeAsync("Last3Blog")
+                @await Html.PartialAsync("/Views/MainLayout/_FooterRightPartial.cshtml")
+            </div>
+            <!-- footer -->
+            <div class="footer-cpy text-center">
+                @await Html.PartialAsync("/Views/MainLayout/_FooterSocialIconsPartial.cshtml")
+                @await Html.PartialAsync("/Views/MainLayout/_FooterCopyRightPartial.cshtml")
+            </div>
+        </div>
+    </footer>
+    @await Html.PartialAsync("/Views/MainLayout/_ScriptPartial.cshtml")
+</body>
+</html>

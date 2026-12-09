@@ -1,0 +1,43 @@
+﻿@model Notification
+@{
+    ViewData["Title"] = "UpdateNotification";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h3>
+                        <i class="fa fa-plus"></i> Update Notification
+                        <a href="/Admin/Notification/NotificationList" style="position:absolute;right:40px"><i class="fa fa-arrow-left"></i></a>
+                    </h3>
+                </div>
+                <div class="ibox-content">
+                    @using (Html.BeginForm("UpdateNotification", "Notification", FormMethod.Post))
+                    {
+                        @Html.HiddenFor(x=>x.NotificationId)
+                        <label><b>Type</b><b style="color:red">*</b></label>
+                        @Html.TextBoxFor(x => x.Type, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(x => x.Type, "", new { @class = "text-danger" })
+                        <br />
+                        <label><b>Symbol</b></label>
+                        @Html.TextBoxFor(x => x.Symbol, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(x => x.Symbol, "", new { @class = "text-danger" })
+                        <br />
+                        <label><b>Color</b></label>
+                        @Html.TextBoxFor(x => x.Color, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(x => x.Color, "", new { @class = "text-danger" })
+                        <br />
+                        <label><b>Detail</b></label>
+                        @Html.TextAreaFor(x => x.Detail, 15, 3, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(x => x.Detail, "", new { @class = "text-danger" })
+                        <br />
+                        <button type="submit" class="btn btn-success">Update</button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,93 @@
+﻿@model List<Blog>
+@{
+    ViewData["Title"] = "BlogListByAuthor";
+    Layout = "~/Areas/Member/Views/Shared/_AuthorLayout.cshtml";
+}
+
+<div class="card">
+    <div class="card-body">
+        <div class="card-title">
+            <div class="page-header">
+                <h3 class="page-title">
+                    <span class="page-title-icon bg-gradient-primary text-white mr-2">
+                        <i class="mdi mdi-database"></i>
+                    </span> My Blogs
+                    <a href="/Member/Blog/AddBlog" class="page-title-icon bg-gradient-primary text-white" style="position:absolute;right:40px"><i class="mdi mdi-plus"></i></a>
+                </h3>
+            </div>
+        </div>
+        <table class="table table-striped table-bordered">
+            <thead>
+                <tr>
+                    <th>Delete</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Create Date</th>
+                    <th>Update</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @if (item.Status == false)
+                            {
+                                <a style="cursor:pointer" onclick="deleteBlog(@item.BlogId)"><i style="color:green" class="mdi mdi-backup-restore"></i></a>
+                            }
+                            else
+                            {
+                                <a style="cursor:pointer" onclick="deleteBlog(@item.BlogId)"><i style="color:red" class="mdi mdi-delete"></i></a>
+                            }
+                        </td>
+                        <td><a href="/Blog/BlogDetails/@item.BlogId">@item.Title</a></td>
+                        <td>@item.Category.Name</td>
+                        <td>
+                            @if (item.Status == true)
+                            {
+                                <label class="badge badge-gradient-success">Active</label>
+                            }
+                            else
+                            {
+                                <label class="badge badge-gradient-danger">Passive</label>
+                            }
+                        </td>
+                        <td>@item.CreDate.ToString("dd/MMM/yyyy")</td>
+                        <td><a href="/Member/Blog/UpdateBlog/@item.BlogId"><i class="mdi mdi-settings"></i></a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function deleteBlog(val) {
+        var data = new Object();
+
+        data.id = val;
+
+        Swal.fire({
+            title: 'Are you sure?',
+            showCancelButton: true,
+            confirmButtonText: 'Yes',
+        }).then((result) => {
+            if (result.isConfirmed) {
+
+                $.ajax({
+                    type: "POST",
+                    url: '/Member/Blog/DeleteBlog',
+                    data: JSON.stringify(data),
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    success: function (data) {
+                        if (data != null) {
+                            window.location.reload()
+                        }
+                    }
+                });
+            }
+        })
+    }
+</script>

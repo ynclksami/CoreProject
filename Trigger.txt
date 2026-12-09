@@ -1,0 +1,37 @@
+Blog yazılan Trigger
+
+create Trigger AddBlogInRatingTable
+ON Blogs
+AFTER INSERT
+AS
+DECLARE @blogId int
+SELECT @blogId = BlogId FROM inserted
+INSERT INTO BlogRatings (BlogId, TotalPoint, CommentNumber)
+VALUES (@blogId, 0, 0)
+
+BlogRating yazılan Trigger
+
+Create Trigger AddBlogRatingInBlog
+ON BlogRatings
+AFTER INSERT
+AS
+DECLARE @blogRatingId int
+DECLARE @blogId int
+SELECT @blogRatingId = BlogRatingId, @blogId = BlogId FROM inserted
+UPDATE Blogs 
+SET BlogRatingId = @blogRatingId
+WHERE Blogs.BlogId = @blogId
+
+Comment yazılan Trigger
+
+create Trigger UpdateBlogRating
+ON Comments
+AFTER INSERT
+AS
+DECLARE @blogId int
+DECLARE @point int
+SELECT @blogId = BlogId, @point = Point FROM inserted
+UPDATE BlogRatings
+SET TotalPoint = TotalPoint + @point, 
+CommentNumber = CommentNumber + 1
+WHERE BlogId = @blogId
